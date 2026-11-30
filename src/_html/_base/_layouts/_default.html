@@ -21,7 +21,7 @@
             {% include "_html/_base/_includes/_header.html" %}
         {% endblock %}
         
-        <main>
+        <main{% if casePage %} data-case-page{% endif %}>
             {% block content %}{% endblock %}
         </main>
 
