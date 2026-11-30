@@ -120,6 +120,27 @@
     }
 }
 
+.header--case {
+    transition:
+        opacity 0.3s ease-in-out,
+        transform 0.3s ease-in-out,
+        background-color 0.3s ease-in-out;
+
+    &.header--scroll-dark {
+        background-color: #121212;
+    }
+
+    &.header--scroll-hidden:not(:has(:focus-visible)) {
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
 .menu-bottom {
     display: none;
     padding: 5px;

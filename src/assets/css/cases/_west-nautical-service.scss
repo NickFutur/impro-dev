@@ -7,27 +7,6 @@
     font-family: var(--third-family);
 }
 
-.west-nautical-page .header {
-    transition:
-        opacity 0.3s ease-in-out,
-        transform 0.3s ease-in-out,
-        background-color 0.3s ease-in-out;
-
-    &--scroll-dark {
-        background-color: #121212;
-    }
-
-    &--scroll-hidden:not(:has(:focus-visible)) {
-        pointer-events: none;
-        opacity: 0;
-        transform: translateY(-100%);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
-}
-
 .west-nautical-hero {
     --west-nautical-gutter: 6px;
 
