@@ -1,4 +1,4 @@
-import './mr8-reveal';
+import './case-reveal';
 
 const currentYearElements = document.querySelectorAll('[data-current-year]');
 
