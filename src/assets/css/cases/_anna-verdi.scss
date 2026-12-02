@@ -1,0 +1,893 @@
+@use '../variables' as *;
+
+@font-face {
+    font-family: Onest;
+    src: url('../fonts/onest/Onest-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.anna-verdi {
+    --av-paper: #ececec;
+    --av-ink: #0f0f0f;
+    --av-gutter: clamp(16px, 1.4vw, 20px);
+    --av-gap: clamp(16px, 2vw, 30px);
+    --av-space: clamp(36px, 5vw, 72px);
+    --av-content: 1400px;
+    --av-mark-color: var(--av-paper);
+    --av-mark-background: var(--av-ink);
+
+    overflow: clip;
+    background: var(--av-paper);
+    color: var(--av-ink);
+    font: 400 clamp(14px, 1.1vw, 16px) / 1.35 Onest, $font-family-primary, $font-family-fallback;
+
+    :where(h1, h2, h3, p, figure, ul, dl, dd) {
+        margin: 0;
+    }
+
+    :where(img) {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    :where(p + p, p + dl, dl + p, h3 + p, h3 + dl) {
+        margin-top: 16px;
+    }
+
+    a {
+        color: inherit;
+    }
+
+    mark {
+        padding: 1px 3px;
+        background: var(--av-mark-background);
+        color: var(--av-mark-color);
+        box-decoration-break: clone;
+    }
+
+    &__inner,
+    &__wordmark {
+        width: min(100% - 2 * var(--av-gutter), var(--av-content));
+        margin-inline: auto;
+    }
+
+    &__hero {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        width: min(100%, 1920px);
+        min-height: 570px;
+        aspect-ratio: 1442 / 1065;
+        align-content: space-between;
+        margin-inline: auto;
+        padding-top: 6rem;
+        overflow: hidden;
+        background: #171717;
+        color: var(--av-paper);
+
+        &::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(180deg, rgb(15 15 15 / 64%), transparent 34%, transparent 76%, rgb(15 15 15 / 45%));
+            content: '';
+        }
+    }
+
+    &__hero-photo,
+    &__backdrop {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    &__hero-meta {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 1fr));
+        gap: var(--av-gutter);
+        font-size: clamp(12px, 1.1vw, 16px);
+        text-transform: uppercase;
+
+        p {
+            margin: 0;
+        }
+
+        p:first-child {
+            max-width: 30ch;
+        }
+
+        p:last-child {
+            text-align: end;
+        }
+    }
+
+    &__hero-note {
+        max-width: 22ch;
+        margin-top: clamp(48px, 11vw, 158px);
+        text-transform: uppercase;
+
+        p + p {
+            margin-top: 9px;
+        }
+    }
+
+    &__agency-mark {
+        margin-top: clamp(40px, 15vw, 216px);
+    }
+
+    &__wordmark img {
+        width: 100%;
+    }
+
+    &__section {
+        position: relative;
+        isolation: isolate;
+        padding-block: var(--av-space);
+    }
+
+    &__section--dark {
+        --av-mark-background: var(--av-paper);
+        --av-mark-color: var(--av-ink);
+
+        background: var(--av-ink);
+        color: var(--av-paper);
+    }
+
+    &__split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--av-gap);
+        align-items: start;
+    }
+
+    &__right {
+        width: calc(50% - var(--av-gap) / 2);
+        margin-inline-start: auto;
+    }
+
+    &__copy {
+        max-width: 48ch;
+    }
+
+    &__label {
+        font-size: clamp(12px, 1.1vw, 16px);
+        font-weight: 400;
+        line-height: 1.15;
+        text-transform: uppercase;
+    }
+
+    &__label + :where(div, p, h3, figure),
+    figure > &__label {
+        margin-top: clamp(14px, 2vw, 28px);
+    }
+
+    &__heading {
+        font-size: clamp(26px, 3.15vw, 46px);
+        font-weight: 400;
+        line-height: 1.05;
+        text-transform: uppercase;
+        text-wrap: balance;
+    }
+
+    &__heading + p {
+        margin-top: 14px;
+    }
+
+    &__list {
+        display: grid;
+        gap: 7px;
+        margin-top: 15px;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 8px;
+        }
+
+        li::before {
+            content: '+';
+        }
+    }
+
+    &__brand-photos {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 10px;
+
+        img {
+            width: min(calc((100% - 10px) / 2), 150px);
+        }
+
+        p {
+            max-width: 23ch;
+            margin-inline-start: 10px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+    }
+
+    &__history-description,
+    &__brand-description {
+        max-width: 42ch;
+    }
+
+    &__history-description {
+        margin-top: clamp(34px, 16vw, 230px);
+    }
+
+    &__brand-description {
+        margin-top: clamp(30px, 12vw, 173px);
+
+        p {
+            max-width: 34ch;
+        }
+    }
+
+    &__section--goals,
+    &__section--catalog,
+    &__section--account-shots {
+        &::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 20%, rgb(15 15 15 / 56%));
+            content: '';
+        }
+    }
+
+    &__section--goals {
+        min-height: clamp(480px, 45vw, 650px);
+
+        p {
+            max-width: 42ch;
+        }
+    }
+
+    &__tasks {
+        margin-top: clamp(35px, 7vw, 100px);
+    }
+
+    &__typography {
+        align-items: end;
+        margin-top: clamp(40px, 9.1vw, 130px);
+
+        > div {
+            justify-self: end;
+            text-align: end;
+        }
+
+        > img {
+            width: min(100%, 221px);
+        }
+    }
+
+    &__palette {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: clamp(35px, 7vw, 100px);
+        padding: 0;
+        list-style: none;
+        text-align: center;
+
+        li {
+            padding: 7px 4px;
+            background: #f5f5f5;
+        }
+
+        li:first-child {
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        li:nth-child(2) {
+            background: #fff;
+        }
+    }
+
+    &__section--home > &__inner > &__label {
+        margin-inline-start: calc(50% + var(--av-gap) / 2);
+    }
+
+    &__notes {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: var(--av-gap);
+    }
+
+    &__notes dl,
+    &__ux-scenarios dl {
+        display: grid;
+        gap: clamp(20px, 2.8vw, 40px);
+
+        dt {
+            font-weight: 600;
+        }
+
+        dd {
+            margin-top: 5px;
+        }
+    }
+
+    &__section--home &__notes > dl {
+        margin-top: 0;
+    }
+
+    &__phones,
+    &__portraits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: var(--av-gap);
+    }
+
+    &__phones {
+        max-width: 445px;
+    }
+
+    &__ux-right > &__phones {
+        margin-inline-start: auto;
+    }
+
+    &__ux-scenarios {
+        max-width: 42ch;
+        margin-top: clamp(28px, 15vw, 216px);
+    }
+
+    &__wide-shot {
+        width: min(100%, 775px);
+        margin: var(--av-space) auto 0;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    &__section--catalog {
+        min-height: clamp(420px, 62.5vw, 900px);
+
+        &::before {
+            background: linear-gradient(155deg, rgb(15 15 15 / 88%), transparent 60%);
+        }
+    }
+
+    &__section--panels {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0;
+
+        > figure > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__panel {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        min-width: 0;
+        min-height: min(62.5vw, 900px);
+        align-content: space-between;
+        gap: var(--av-gap);
+        padding: var(--av-gutter);
+
+        > figure {
+            justify-self: center;
+        }
+
+        > .anna-verdi__copy {
+            align-self: center;
+            margin-block: auto;
+        }
+    }
+
+    &__section--login &__panel {
+        align-content: center;
+    }
+
+    &__section--login p + &__label {
+        margin-top: 20px;
+    }
+
+    &__section--filters &__phones {
+        justify-self: end;
+    }
+
+    &__intro,
+    &__checkout-shots,
+    &__collections-shots,
+    &__results-grid {
+        padding-bottom: var(--av-gap);
+        border-block-end: 1px solid currentcolor;
+    }
+
+    &__intro {
+        margin-bottom: var(--av-gap);
+    }
+
+    &__product-shots,
+    &__checkout-shots,
+    &__collections-shots {
+        margin-top: var(--av-space);
+    }
+
+    &__portraits,
+    &__aside-shots {
+        max-width: 610px;
+    }
+
+    &__aside-shots {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: var(--av-gap);
+        align-self: end;
+    }
+
+    &__section--account-shots {
+        min-height: clamp(440px, 62.5vw, 900px);
+
+        &::before {
+            background: rgb(15 15 15 / 28%);
+        }
+    }
+
+    &__account-phones {
+        max-width: 720px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: clamp(30px, 13vw, 187px);
+    }
+
+    &__reset-shot {
+        max-width: 230px;
+        justify-self: end;
+    }
+
+    &__section--favourites &__wide-shot {
+        width: min(100%, 680px);
+        margin-block: clamp(38px, 8.7vw, 125px);
+    }
+
+    &__compact-shot {
+        width: min(100%, 340px);
+        margin-top: clamp(28px, 27vw, 390px);
+    }
+
+    &__collection-portrait {
+        width: min(45%, 194px);
+        margin: var(--av-space) 0 0 auto;
+    }
+
+    &__panel--photo {
+        align-content: start;
+
+        &::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(rgb(0 0 0 / 55%), transparent 28%);
+            content: '';
+        }
+
+        figure {
+            align-self: center;
+            margin-top: clamp(18px, 5vw, 72px);
+        }
+    }
+
+    &__results-title {
+        max-width: 34ch;
+        margin: var(--av-gap) 0 var(--av-space);
+        font-size: clamp(23px, 2.55vw, 37px);
+    }
+
+    &__results-grid {
+        margin-top: var(--av-gap);
+        margin-bottom: var(--av-space);
+    }
+
+    &__result-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 194px) minmax(0, 1fr);
+        gap: var(--av-gap);
+    }
+
+    &__team {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: var(--av-gap);
+        margin-top: var(--av-gap);
+        padding: var(--av-gutter) 0 0;
+        border-top: 1px solid currentcolor;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        img {
+            width: 55px;
+            height: 55px;
+            flex: none;
+            object-fit: cover;
+        }
+    }
+
+    &__section--results {
+        padding-bottom: 0;
+    }
+
+    &__wordmark-strip {
+        width: 100%;
+        margin-top: var(--av-space);
+    }
+
+    &__closing {
+        position: relative;
+        width: min(100%, 1920px);
+        margin-inline: auto;
+        background: #0f0f0f;
+        color: #fff;
+
+        img {
+            width: 100%;
+        }
+
+        figcaption {
+            position: absolute;
+            inset: 0 auto auto var(--av-gutter);
+            padding: 6px 8px;
+            background: rgb(15 15 15 / 68%);
+        }
+    }
+
+    @media (max-width: $tablet_res) {
+        --av-gutter: clamp(18px, 3vw, 30px);
+        --av-gap: clamp(16px, 2.4vw, 24px);
+        --av-space: clamp(32px, 5vw, 52px);
+
+        &__hero {
+            min-height: 0;
+            aspect-ratio: auto;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            align-items: center;
+
+            &::before {
+                display: none;
+            }
+        }
+
+        &__hero-photo {
+            position: static;
+            grid-area: 1 / 2;
+            height: auto;
+        }
+
+        &__hero-content {
+            grid-area: 1 / 1;
+            width: auto;
+            margin: 0;
+            padding: var(--av-gap) var(--av-gutter);
+        }
+
+        &__hero-meta {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px var(--av-gap);
+
+            p:first-child {
+                max-width: 32ch;
+                grid-column: 1 / -1;
+                font-size: clamp(19px, 2.55vw, 27px);
+                font-weight: 450;
+                line-height: 1.16;
+                text-transform: none;
+                text-wrap: balance;
+            }
+
+            p:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                grid-column: 1 / -1;
+                gap: 6px 12px;
+                text-align: start;
+
+                br {
+                    display: none;
+                }
+            }
+        }
+
+        &__wordmark {
+            position: relative;
+            grid-area: 2 / 1 / 3 / -1;
+            align-self: end;
+            margin-block: 10px 0;
+        }
+
+        &__hero-note {
+            max-width: none;
+            margin-top: var(--av-gap);
+            padding-top: 12px;
+            border-top: 1px solid rgb(255 255 255 / 27%);
+            color: #d3ceca;
+            text-transform: none;
+
+            p:first-child {
+                display: none;
+            }
+
+            p + p {
+                margin-top: 0;
+            }
+
+            p:last-child {
+                margin-top: 3px;
+            }
+        }
+
+        &__agency-mark {
+            display: none;
+        }
+
+        &__history-description,
+        &__ux-scenarios {
+            margin-top: clamp(24px, 6vw, 62px);
+        }
+
+        &__brand-description {
+            margin-top: clamp(22px, 5vw, 50px);
+        }
+
+        &__section--panels.anna-verdi__section--login {
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        }
+
+        &__section--login &__panel {
+            min-height: 0;
+            gap: 16px;
+            padding: clamp(22px, 4vw, 46px);
+        }
+
+        &__section--login &__copy {
+            img {
+                width: min(100%, 260px);
+            }
+
+            img + p {
+                margin-top: 12px;
+            }
+        }
+
+        &__section--login mark,
+        &__section--checkout mark {
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            font-weight: 650;
+        }
+
+        &__checkout-shots {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+            gap: clamp(24px, 5vw, 52px);
+        }
+
+        &__checkout-shots &__phones {
+            width: min(100%, 500px);
+            max-width: none;
+
+            img {
+                width: 100%;
+            }
+        }
+
+        &__checkout-desktop {
+            width: min(100%, 680px);
+        }
+
+        &__checkout-shots figcaption {
+            margin-top: 10px;
+        }
+
+        &__collections-shots {
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        }
+
+        &__collection-aside {
+            display: grid;
+            justify-items: center;
+            gap: var(--av-gap);
+        }
+
+        &__compact-shot,
+        &__collection-portrait {
+            margin: 0;
+        }
+
+        &__collection-portrait {
+            width: min(80%, 250px);
+        }
+
+        &__result-summary {
+            grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+        }
+
+        &__closing {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 14px;
+            padding: var(--av-gap) var(--av-gutter);
+
+            figcaption {
+                position: static;
+                padding: 0;
+                background: transparent;
+            }
+        }
+    }
+
+    @media (max-width: $tablet_sm_res) {
+        &__hero {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__hero-photo,
+        &__wordmark {
+            grid-area: 1 / 1;
+        }
+
+        &__wordmark {
+            margin-block: 0;
+        }
+
+        &__hero-content {
+            grid-area: 2 / 1;
+        }
+
+        &__split,
+        &__section--panels {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__right {
+            width: 100%;
+        }
+
+        &__section--goals::before,
+        &__section--catalog::before,
+        &__section--account-shots::before {
+            background: rgb(15 15 15 / 66%);
+        }
+
+        &__section--home > &__inner > &__label {
+            margin-inline-start: 0;
+        }
+
+        &__section--catalog &__split > &__label,
+        &__section--account &__split > &__label {
+            grid-row: 1;
+        }
+
+        &__notes {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__history-description,
+        &__brand-description,
+        &__ux-scenarios {
+            margin-top: var(--av-gap);
+        }
+
+        &__typography > div,
+        &__reset-shot {
+            justify-self: start;
+            text-align: start;
+        }
+
+        &__ux-right > &__phones {
+            margin-inline-start: 0;
+        }
+
+        &__section--panels > figure > img {
+            height: auto;
+        }
+
+        &__section--login > figure > img {
+            height: 100%;
+        }
+
+        &__collection-aside {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+            align-items: start;
+        }
+
+        &__collection-portrait {
+            width: 100%;
+        }
+
+        &__panel--photo {
+            min-height: max(115vw, 420px);
+        }
+
+        &__reset-shot {
+            margin-bottom: var(--av-gap);
+        }
+
+        &__result-summary {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (min-width: $mobile_big_res + 1px) and (max-width: $tablet_res) {
+        &__section--history &__split,
+        &__section--concept &__split {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__history-left {
+            display: contents;
+        }
+
+        &__brand-photos {
+            grid-column: 1 / -1;
+        }
+
+        &__brand-description,
+        &__history-description,
+        &__section--concept &__copy {
+            padding-inline-end: 4px;
+            line-height: 1.45;
+        }
+
+        &__brand-description {
+            margin-top: 0;
+        }
+
+        &__history-description {
+            margin-top: clamp(14px, 2vw, 28px);
+        }
+
+        &__section--concept &__typography {
+            align-items: center;
+            margin-top: clamp(28px, 4.3vw, 44px);
+
+            > div {
+                justify-self: start;
+                text-align: start;
+            }
+
+            > img {
+                width: min(100%, 280px);
+            }
+        }
+
+        &__section--concept &__palette {
+            margin-top: clamp(24px, 4.2vw, 40px);
+        }
+    }
+
+    @media (max-width: $mobile_big_res) {
+        &__section--panels.anna-verdi__section--login {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: $mobile_res) {
+        &__checkout-shots &__phones {
+            width: min(100%, 250px);
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

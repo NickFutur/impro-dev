@@ -1,0 +1,508 @@
+{% set title = "IMPro — интернет-магазин для бренда Anna Verdi" %}
+{% set meta_description = "Кейс IMPro: дизайн B2B-интернет-магазина для оптовых покупателей бренда женской одежды Anna Verdi." %}
+{% set bodyClass = "anna-verdi-page" %}
+{% extends "_html/_base/_layouts/_case.html" %}
+
+{% macro picture(file, alt, width, height, image_class="") %}
+    <img{% if image_class %} class="{{ image_class }}"{% endif %} src="assets/img/cases/anna-verdi/{{ file }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async" />
+{% endmacro %}
+
+{% block content %}
+<article class="anna-verdi">
+    <header class="anna-verdi__hero">
+        {{ picture("hero-laptop.webp", "Ноутбук с главной страницей интернет-магазина Anna Verdi", 1440, 1066, "anna-verdi__hero-photo") }}
+        <div class="anna-verdi__inner anna-verdi__hero-content">
+            <div class="anna-verdi__hero-meta">
+                <p>Разработка интернет-магазина для премиального бренда одежды</p>
+                <p>UX/UI Design<br />B2B e-commerce</p>
+                <p>
+                    <time datetime="2024-12">Декабрь 2024</time><br /><time datetime="2025-02"
+                        >Февраль 2025</time
+                    >
+                </p>
+                <p>1С-Битрикс<br /><a href="index.html">impro.pro</a></p>
+            </div>
+            <div class="anna-verdi__hero-note">
+                <p>Anna Verdi —</p>
+                <p>бренд женской одежды с итальянской историей</p>
+                <p>г. Санкт-Петербург</p>
+            </div>
+            {{ picture("impro-mark.svg", "IMPro", 92, 36, "anna-verdi__agency-mark") }}
+        </div>
+        <h1 class="anna-verdi__wordmark">{{ picture("wordmark.svg", "Anna Verdi", 1399, 159) }}</h1>
+    </header>
+
+    <section class="anna-verdi__section anna-verdi__section--history">
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split">
+                <div class="anna-verdi__history-left">
+                    <div class="anna-verdi__brand-photos">
+                        {{ picture("brand-spring-look.webp", "Образ из весенней коллекции Anna Verdi", 150, 225) }} {{ picture("brand-pink-look.webp", "Образ Anna Verdi в розовых тонах", 150, 225) }}
+                        <p lang="en">B2B e-commerce platform focused on product, aesthetics and conversion</p>
+                    </div>
+                    <div class="anna-verdi__brand-description">
+                        <h2 class="anna-verdi__label">О бренде</h2>
+                        <p>
+                            <mark>anna verdi</mark> — бренд женской одежды с историей, начинающейся в Турине в
+                            1960-х годах. Сегодня это сочетание итальянской эстетики и современного
+                            производства. Это не просто одежда — это продукт с высокой степенью проработки, и
+                            наша задача была передать это в интерфейсе.
+                        </p>
+                    </div>
+                </div>
+                <div class="anna-verdi__history-right">
+                    <h2 class="anna-verdi__label">история проекта</h2>
+                    <div class="anna-verdi__history-description">
+                        <p><mark>Проект начался с нетипичного запроса.</mark></p>
+                        <p>
+                            <mark
+                                >Anna Verdi, премиальный бренд женской одежды с итальянскими корнями, обратился к
+                                нам за дизайном интернет-магазина для оптовых покупателей.</mark
+                            >
+                        </p>
+                        <p>
+                            Сайт готовили к отраслевой выставке, где партнёры могли бы знакомиться с коллекциями
+                            и оформлять заказы онлайн. У Anna Verdi уже были магазины, производство и выстроенные
+                            процессы. Нашей задачей было быстро спроектировать цифровую платформу, которая
+                            соответствовала бы уровню бренда.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--goals">
+        {{ picture("goal-fashion-backdrop.webp", "", 1440, 650, "anna-verdi__backdrop") }}
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__right">
+                <h2 class="anna-verdi__label">цель и задачи</h2>
+                <h3 class="anna-verdi__heading">цель проекта</h3>
+                <p>
+                    Спроектировать интернет-магазин для оптовых клиентов, который передаёт характер премиального
+                    бренда и упрощает оформление заказов.
+                </p>
+                <div class="anna-verdi__tasks">
+                    <h3 class="anna-verdi__heading">задачи</h3>
+                    <ul class="anna-verdi__list">
+                        <li>Разработать структуру платформы для оптовой торговли</li>
+                        <li>Спроектировать удобный каталог с большим ассортиментом</li>
+                        <li>Продумать карточку товара с вариативной логикой (размеры, цвета, предложения)</li>
+                        <li>Реализовать сценарий оформления заказа без лишних барьеров</li>
+                        <li>Учесть разные уровни доступа пользователей</li>
+                        <li>Интегрировать визуальную эстетику fashion-бренда в функциональный интерфейс</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--concept">
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split">
+                <div class="anna-verdi__copy">
+                    <h2 class="anna-verdi__label">подготовка и аналитика</h2>
+                    <p>
+                        Из-за сжатых сроков классическая аналитика была минимальной, но мы сфокусировались на
+                        ключевом: изучили паттерны премиальных fashion-сайтов, выделили основные визуальные и
+                        UX-принципы сегмента, разобрали сценарии поведения оптовых клиентов.
+                    </p>
+                </div>
+                <div class="anna-verdi__copy">
+                    <h2 class="anna-verdi__label">Дизайн-концепция и решения</h2>
+                    <p>
+                        <mark
+                            >Мы объединили в концепции визуальную подачу бренда и функции, нужные оптовым
+                            покупателям.</mark
+                        >
+                    </p>
+                    <p>
+                        Минималистичный премиальный интерфейс с акцентом на продукт и визуальный контент.
+                        Главная идея — не мешать продукту говорить за себя.
+                    </p>
+                </div>
+            </div>
+            <div class="anna-verdi__split anna-verdi__typography">
+                <div class="anna-verdi__copy">
+                    <p class="anna-verdi__label">+ шрифт</p>
+                    <p class="anna-verdi__heading">Onest</p>
+                    <p>Шрифт для заголовков и основного текста</p>
+                </div>
+                {{ picture("onest-fashion-detail.webp", "Фрагмент съёмки для дизайн-концепции Anna Verdi", 221, 124) }}
+            </div>
+            <ul class="anna-verdi__palette" aria-label="Цветовая палитра">
+                <li>#0F0F0F</li>
+                <li>#FFFFFF</li>
+                <li>#F5F5F5</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--home">
+        <div class="anna-verdi__inner">
+            <h2 class="anna-verdi__label">главная страница</h2>
+            <div class="anna-verdi__split anna-verdi__home-grid">
+                <figure>
+                    {{ picture("desktop-homepage-top.webp", "Главная страница с весенней коллекцией и разделами каталога", 680, 1143) }}
+                    <figcaption class="anna-verdi__label">Главная · 1440 px</figcaption>
+                </figure>
+                <div class="anna-verdi__notes">
+                    <h3><mark>визуальные решения</mark></h3>
+                    <dl>
+                        <div>
+                            <dt>+ Крупная визуальная подача</dt>
+                            <dd>
+                                Фотографии и видео занимают ключевую роль: интерфейс выступает фоном, а не
+                                центром внимания.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>+ Типографика</dt>
+                            <dd>Сдержанная, элегантная, без перегрузки — усиливает ощущение премиальности.</dd>
+                        </div>
+                        <div>
+                            <dt>+ Чистая композиция</dt>
+                            <dd>
+                                Много воздуха, строгая сетка, аккуратные отступы, отсутствие визуального шума.
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--ux">
+        <div class="anna-verdi__inner">
+            <h2 class="anna-verdi__label">ux-решения</h2>
+            <div class="anna-verdi__split">
+                <figure>{{ picture("desktop-homepage-bottom.webp", "Продолжение главной страницы с разделами коллекций и каталога", 680, 1298) }}</figure>
+                <div class="anna-verdi__ux-right">
+                    <div class="anna-verdi__phones">
+                        <figure>
+                            {{ picture("mobile-homepage.webp", "Мобильная главная страница", 200, 507) }}
+                            <figcaption class="anna-verdi__label">375 px</figcaption>
+                        </figure>
+                        <figure>{{ picture("mobile-collections.webp", "Мобильная страница коллекций", 200, 365) }}</figure>
+                    </div>
+                    <div class="anna-verdi__ux-scenarios">
+                        <h3><mark>разделение сценариев</mark></h3>
+                        <p>
+                            В основе UX — разделение сценариев по статусу пользователя. Интерфейс адаптируется:
+                        </p>
+                        <dl>
+                            <div>
+                                <dt>+ неавторизованный пользователь</dt>
+                                <dd>Может просматривать каталог. Цены и заказ доступны оптовым клиентам после входа.</dd>
+                            </div>
+                            <div>
+                                <dt>+ оптовый клиент</dt>
+                                <dd>Видит цены, может добавлять товары в корзину и оформлять заказы.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <figure class="anna-verdi__wide-shot">{{ picture("access-levels.webp", "Примеры отображения товаров при разных уровнях доступа", 775, 431) }}</figure>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--catalog">
+        {{ picture("catalog-laptop.webp", "Ноутбук с каталогом коллекций Anna Verdi", 1440, 900, "anna-verdi__backdrop") }}
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split">
+                <div class="anna-verdi__copy">
+                    <p>Каталог стал ядром всей системы — основным рабочим инструментом пользователя.</p>
+                    <ul class="anna-verdi__list">
+                        <li>Быстрая навигация по категориям</li>
+                        <li>Доступ к коллекциям</li>
+                        <li>Логичная структура ассортимента</li>
+                        <li>Адаптация под масштабирование</li>
+                    </ul>
+                </div>
+                <h2 class="anna-verdi__label">каталог</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--panels anna-verdi__section--filters">
+        <figure>{{ picture("catalog-fashion-backdrop.webp", "Имиджевая фотография для каталога", 720, 900) }}</figure>
+        <div class="anna-verdi__panel">
+            <h2 class="anna-verdi__label">Фильтрация каталога</h2>
+            <div class="anna-verdi__phones">
+                <figure>
+                    {{ picture("mobile-catalog-filters.webp", "Настройки фильтра каталога", 200, 367) }}
+                    <figcaption class="anna-verdi__label">фильтрация</figcaption>
+                </figure>
+                <figure>
+                    {{ picture("mobile-catalog.webp", "Мобильный каталог коллекций", 200, 554) }}
+                    <figcaption class="anna-verdi__label">каталог · 375 px</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--product">
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split anna-verdi__intro">
+                <h2 class="anna-verdi__label">карточка товара</h2>
+                <div class="anna-verdi__copy">
+                    <p>
+                        Карточка товара — точка, где пользователь принимает решение. Здесь важно было объединить
+                        визуальную подачу и функциональность, не перегружая интерфейс.
+                    </p>
+                </div>
+            </div>
+            <div class="anna-verdi__split">
+                <div class="anna-verdi__portraits">
+                    {{ picture("product-monochrome-look.webp", "Монохромный образ из каталога Anna Verdi", 194, 290) }} {{ picture("product-black-look.webp", "Чёрный образ из каталога Anna Verdi", 194, 290) }}
+                </div>
+                <div class="anna-verdi__copy">
+                    <p>Мы сфокусировались на ключевых элементах:</p>
+                    <ul class="anna-verdi__list">
+                        <li>Галерея фото</li>
+                        <li>Возможность добавить в избранное</li>
+                        <li>Выбор размеров и модификаций</li>
+                        <li>Таблица размеров и параметров</li>
+                        <li>Структурированное описание</li>
+                        <li>Возможность связаться с менеджером</li>
+                        <li>Блок сопутствующих товаров</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="anna-verdi__split anna-verdi__product-shots">
+                <div class="anna-verdi__aside-shots">
+                    <figure>{{ picture("desktop-size-chart.webp", "Таблица размеров на десктопе", 400, 650) }}</figure>
+                    <figure>{{ picture("mobile-product-detail.webp", "Мобильная карточка товара", 200, 827) }}</figure>
+                </div>
+                <figure>{{ picture("desktop-product-detail.webp", "Карточка товара с галереей, вариантами и характеристиками", 679, 1308) }}</figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--account">
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split anna-verdi__intro">
+                <div class="anna-verdi__copy">
+                    <p>
+                        Личный кабинет спроектировали как рабочий инструмент для оптовых партнёров.
+                    </p>
+                </div>
+                <h2 class="anna-verdi__label">личный кабинет</h2>
+            </div>
+            <div class="anna-verdi__copy">
+                <p>
+                    В кабинете доступны история заказов, избранное и профиль с реквизитами ИП или юридического
+                    лица. Партнёр может быстро вернуться к заказам, собрать корзину и обновить данные.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--account-shots">
+        {{ picture("account-fashion-backdrop.webp", "", 1440, 900, "anna-verdi__backdrop") }}
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split">
+                <h2 class="anna-verdi__label">Регистрация партнёра и личный кабинет</h2>
+                <figure class="anna-verdi__reset-shot">
+                    {{ picture("desktop-password-reset.webp", "Форма восстановления пароля", 230, 169) }}
+                    <figcaption class="anna-verdi__label">восстановление пароля</figcaption>
+                </figure>
+            </div>
+            <div class="anna-verdi__phones anna-verdi__account-phones">
+                <figure>
+                    {{ picture("partner-registration.webp", "Ввод реквизитов организации", 221, 452) }}
+                    <figcaption class="anna-verdi__label">Регистрация партнёра</figcaption>
+                </figure>
+                <figure>
+                    {{ picture("mobile-account.webp", "Экран личного кабинета", 221, 455) }}
+                    <figcaption class="anna-verdi__label">личный кабинет</figcaption>
+                </figure>
+                <figure>
+                    {{ picture("mobile-order-history.webp", "История заказов", 221, 455) }}
+                    <figcaption class="anna-verdi__label">375 px</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--panels anna-verdi__section--login">
+        <figure>{{ picture("partner-login-phone.webp", "Смартфон с формой авторизации партнёра", 720, 900) }}</figure>
+        <div class="anna-verdi__panel">
+            <h2 class="anna-verdi__label">Авторизация партнёра</h2>
+            <div class="anna-verdi__copy">
+                {{ picture("partner-fashion-detail.webp", "Фрагмент фирменной фотографии Anna Verdi", 221, 124) }}
+                <p>
+                    <mark
+                        >Основной фокус — скорость и понятность. Пользователь заходит, находит нужный раздел и
+                        продолжает работу.</mark
+                    >
+                </p>
+                <h3 class="anna-verdi__label">Авторизация и регистрация</h3>
+                <p>
+                    Проработали вход, регистрацию партнёра и восстановление пароля. В формах оставили обязательные
+                    поля и сделали переходы между шагами понятными.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--checkout">
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__split">
+                <div class="anna-verdi__copy">
+                    <h2 class="anna-verdi__label">Оформление заказа и корзина</h2>
+                    <p>
+                        В корзине покупатель сразу видит, как сумма заказа влияет на скидку.
+                    </p>
+                </div>
+                <div class="anna-verdi__copy">
+                    <p><mark>В корзину встроена прогрессивная система скидок, которая:</mark></p>
+                    <ul class="anna-verdi__list">
+                        <li>Показывает текущую выгоду</li>
+                        <li>Подсказывает, сколько осталось до следующего уровня</li>
+                        <li>Мотивирует увеличить объём заказа</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="anna-verdi__split anna-verdi__checkout-shots">
+                <div class="anna-verdi__phones">
+                    <figure>
+                        {{ picture("mobile-cart.webp", "Корзина на телефоне", 200, 408) }}
+                        <figcaption class="anna-verdi__label">Корзина</figcaption>
+                    </figure>
+                    <figure>
+                        {{ picture("mobile-checkout.webp", "Подтверждение заказа на телефоне", 200, 587) }}
+                        <figcaption class="anna-verdi__label">Подтверждение заказа</figcaption>
+                    </figure>
+                </div>
+                <figure class="anna-verdi__checkout-desktop">
+                    {{ picture("desktop-checkout.webp", "Корзина и оформление заказа в десктопной версии", 680, 434) }}
+                    <figcaption class="anna-verdi__label">
+                        <a href="assets/img/cases/anna-verdi/desktop-checkout.webp">Открыть десктопный макет крупнее</a>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--favourites">
+        <div class="anna-verdi__inner">
+            <h2 class="anna-verdi__label">Избранное</h2>
+            <figure class="anna-verdi__wide-shot">{{ picture("desktop-favourites.webp", "Коллекция сохранённых товаров", 680, 551) }}</figure>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--collections">
+        <div class="anna-verdi__inner">
+            <div class="anna-verdi__copy">
+                <h2 class="anna-verdi__label">Коллекции</h2>
+                <p>
+                    Отдельное внимание уделили подаче коллекций. Мы вынесли их в самостоятельный визуальный слой
+                    — с имиджевыми страницами, где сочетаются видео и фото, создавая атмосферу бренда.
+                </p>
+                <p>
+                    <mark
+                        >Пользователь сначала погружается в визуальный контекст, и только потом переходит к
+                        выбору товаров.</mark
+                    >
+                </p>
+            </div>
+            <div class="anna-verdi__split anna-verdi__collections-shots">
+                <figure>{{ picture("desktop-collection-lookbook.webp", "Страница коллекции с фото и образами Anna Verdi", 680, 1388) }}</figure>
+                <div class="anna-verdi__collection-aside">
+                    <figure class="anna-verdi__compact-shot">{{ picture("compact-collection-lookbook.webp", "Детали имиджевой страницы коллекции", 340, 576) }}</figure>
+                    {{ picture("collection-fashion-look.webp", "Чёрный образ из коллекции Anna Verdi", 194, 290, "anna-verdi__collection-portrait") }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="anna-verdi__section anna-verdi__section--dark anna-verdi__section--panels anna-verdi__section--brand"
+    >
+        <div class="anna-verdi__panel anna-verdi__panel--photo">
+            {{ picture("brand-phone.webp", "Страница о бренде Anna Verdi на смартфоне", 720, 856, "anna-verdi__backdrop") }}
+            <h2 class="anna-verdi__label">о бренде</h2>
+        </div>
+        <div class="anna-verdi__panel anna-verdi__panel--photo">
+            {{ picture("stores-fashion-backdrop.webp", "", 720, 900, "anna-verdi__backdrop") }}
+            <h2 class="anna-verdi__label">адреса магазинов</h2>
+            <figure>{{ picture("store-locations.webp", "Страница со списком магазинов и картой", 400, 554) }}</figure>
+        </div>
+    </section>
+
+    <section class="anna-verdi__section anna-verdi__section--results">
+        <div class="anna-verdi__inner">
+            <h2 class="anna-verdi__label">результаты</h2>
+            <p class="anna-verdi__heading anna-verdi__results-title">
+                В итоге мы спроектировали цифровую платформу, в которой визуальная подача и функциональность
+                работают как единое целое.
+            </p>
+            <p class="anna-verdi__label">Срок разработки · 2 месяца</p>
+            <div class="anna-verdi__split anna-verdi__results-grid">
+                <div class="anna-verdi__result-summary">
+                    {{ picture("results-fashion-look.webp", "Образ Anna Verdi из итоговой дизайн-концепции", 194, 290) }}
+                    <div class="anna-verdi__copy">
+                        <h3><mark>Интерфейс выстроен вокруг продукта:</mark></h3>
+                        <p>
+                            Он задаёт ритм, расставляет акценты и не перегружает пользователя лишними решениями.
+                        </p>
+                        <p>
+                            Структура позволяет последовательно двигаться от знакомства с коллекциями к выбору и
+                            оформлению заказа — без лишних шагов и переключений.
+                        </p>
+                    </div>
+                </div>
+                <div class="anna-verdi__copy">
+                    <h3><mark>Отдельное внимание было уделено балансу:</mark></h3>
+                    <p>Сайт остаётся визуально лёгким, хотя поддерживает сложную логику оптовых заказов.</p>
+                    <p><mark>Дизайн-концепция была принята с первого показа</mark></p>
+                    <p>Дальнейшая работа шла спокойно и точно, без необходимости в дополнительных итерациях.</p>
+                    <p>
+                        В результате получился цельный и аккуратный продукт, который соответствует уровню бренда
+                        и его подаче.
+                    </p>
+                </div>
+            </div>
+            <h3 class="anna-verdi__label">команда разработки</h3>
+            <ul class="anna-verdi__team">
+                <li>
+                    {{ picture("vlada-shumilovskih.webp", "", 55, 55) }}
+                    <div>
+                        <strong>Влада Шумиловских</strong>
+                        <p>Дизайнер</p>
+                    </div>
+                </li>
+                <li>
+                    {{ picture("../dom-knigi/anastasia-minkina.webp", "", 57, 57) }}
+                    <div>
+                        <strong>Анастасия Минкина</strong>
+                        <p>Проектный менеджер</p>
+                    </div>
+                </li>
+                <li>
+                    {{ picture("developer-icon.svg", "", 55, 55) }}
+                    <div>
+                        <strong>Андрей Гнитецкий</strong>
+                        <p>Веб-разработчик</p>
+                    </div>
+                </li>
+                <li>
+                    {{ picture("developer-icon.svg", "", 55, 55) }}
+                    <div>
+                        <strong>Алексей Верин</strong>
+                        <p>Веб-разработчик</p>
+                    </div>
+                </li>
+            </ul>
+            {{ picture("wordmark-strip.svg", "", 1440, 42, "anna-verdi__wordmark-strip") }}
+        </div>
+    </section>
+
+    <figure class="anna-verdi__closing">
+        {{ picture("contacts-laptop.webp", "Ноутбук со страницей контактов Anna Verdi", 1440, 856) }}
+        <figcaption class="anna-verdi__label">контакты · 1440 px</figcaption>
+    </figure>
+</article>
+{% endblock %}
