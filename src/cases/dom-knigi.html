@@ -1,0 +1,361 @@
+{% set title = "IMPro — редизайн интернет-магазина «Дом книги»" %}
+{% set meta_description = "Кейс IMPro: редизайн и развитие интернет-магазина «Дом книги» в Санкт-Петербурге на 1С:Битрикс." %}
+{% set bodyClass = "dom-knigi-page" %}
+{% extends "_html/_base/_layouts/_case.html" %}
+
+{% macro picture(file, alt, width, height, image_class="") %}
+    <img{% if image_class %} class="{{ image_class }}"{% endif %} src="assets/img/cases/dom-knigi/{{ file }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async" />
+{% endmacro %}
+
+{% block content %}
+<article class="dom-knigi">
+    <header class="dom-knigi__hero">
+        {{ picture("hero-laptop.webp", "Ноутбук с главной страницей интернет-магазина «Дом книги»", 1440, 1009, "dom-knigi__hero-art") }}
+        <div class="dom-knigi__hero-meta">
+            {{ picture("bookstore-logo.svg", "IMPro", 118, 44) }}
+            <p>Редизайн и развитие одного из старейших книжных магазинов России</p>
+            <p>UX/UI, e-commerce<br />1С:Битрикс</p>
+            <p><time datetime="2023-04">апрель 2023</time><br /><time datetime="2025-03">март 2025</time></p>
+        </div>
+        <h1 class="dom-knigi__wordmark">{{ picture("wordmark.svg", "Дом книги", 1380, 167) }}</h1>
+    </header>
+
+    <section class="dom-knigi__section dom-knigi__section--history">
+        <div class="dom-knigi__inner">
+            {{ picture("singer-emblem.svg", "", 260, 288, "dom-knigi__history-emblem") }}
+            <p class="dom-knigi__heading dom-knigi__history-title">«Дом книги» в Санкт-Петербурге — это не просто книжный магазин. Это одно из самых известных книжных пространств России, культурный символ города и место, куда уже более ста лет приходят за книгами.</p>
+            <div class="dom-knigi__brief">
+                <p>На новом этапе развития <strong>«Дому книги» понадобилась цифровая платформа.</strong> Она должна была связать легендарный книжный магазин с удобным онлайн-сервисом для покупки книг.</p>
+                <p><strong>Нашей команде предстояло разработать интернет-магазин</strong> для бренда с более чем вековой историей. Нужно было сохранить атмосферу «Дома книги», разместить большой каталог, настроить интеграции и добавить новые сервисы для покупателей.</p>
+            </div>
+            <div class="dom-knigi__split dom-knigi__history-copy">
+                <h2 class="dom-knigi__label">ИСТОРИЯ ПРОЕКТА</h2>
+                <div class="dom-knigi__copy">
+                    <p>«Дом книги» — один из старейших книжных магазинов России. Он работает с 1919 года и расположен в легендарном Доме Зингера на Невском проспекте в Санкт-Петербурге. Даже в годы блокады Ленинграда он продолжал работать. Для многих жителей города «встретимся у Дома книги» — привычная фраза и часть городской культуры.</p>
+                    <p>В 2023 году у проекта начался новый этап развития: происходила реструктуризация бизнеса и обновление инфраструктуры. В рамках этих изменений возникла задача модернизировать и сайт интернет-магазина. Клиент искал команду, которая сможет обновить сайт и сделать его современной онлайн-витриной легендарного магазина. Благодаря рекомендациям и предыдущему опыту сотрудничества наша команда получила приглашение принять участие в проекте.</p>
+                </div>
+            </div>
+        </div>
+        {{ picture("singer-house-illustration.webp", "", 1439, 479, "dom-knigi__history-art") }}
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--green dom-knigi__section--goals">
+        <div class="dom-knigi__inner">
+            <div class="dom-knigi__split">
+                <h2 class="dom-knigi__label">ЦЕЛИ И ЗАДАЧИ</h2>
+                <div class="dom-knigi__copy">
+                    <p>Перед командой стояло сразу несколько задач. С одной стороны, необходимо было создать современный интернет-магазин на 1С:Битрикс, который сможет работать с большим каталогом товаров и большим количеством пользователей. С другой — важно было сохранить узнаваемость бренда и атмосферу легендарного книжного пространства.</p>
+                    <h3 class="dom-knigi__heading">главная цель проекта</h3>
+                    <p>Создать цифровую платформу, которая объединит исторический книжный магазин и современный e-commerce: удобный, быстрый и понятный для пользователей.</p>
+                </div>
+            </div>
+            <div class="dom-knigi__tasks">
+                <h3 class="dom-knigi__heading">основные задачи</h3>
+                <p>— сохранить атмосферу культового места и одновременно создать современный e-commerce-продукт с большим каталогом, сложной интеграцией и новыми пользовательскими сервисами.</p>
+            </div>
+            <div class="dom-knigi__tablet-pair">
+                {{ picture("tablet-bookstore-home.webp", "Главная страница на планшете", 393, 305) }}
+                {{ picture("tablet-bookstore-catalog.webp", "Каталог книг на планшете", 393, 305) }}
+            </div>
+        </div>
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--green dom-knigi__section--gallery">
+        <div class="dom-knigi__inner">
+            <p class="dom-knigi__caption dom-knigi__caption--before"><span>сайт до редизайна</span><span>desktop</span></p>
+            <div class="dom-knigi__board dom-knigi__board--dual">
+                {{ picture("mobile-catalog-and-home.webp", "Мобильные версии главной страницы и каталога", 668, 993) }}
+                {{ picture("desktop-catalog-and-home.webp", "Десктопные версии главной страницы и каталога", 1532, 1495) }}
+            </div>
+        </div>
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--analysis">
+        <div class="dom-knigi__inner dom-knigi__split">
+            {{ picture("core-features.webp", "Схема основного функционала интернет-магазина", 1203, 1332, "dom-knigi__features-art") }}
+            <div>
+                <h2 class="dom-knigi__label">От аналитики к концепции</h2>
+                <h3 class="dom-knigi__heading">подготовка и аналитика</h3>
+                <p>Работа над проектом началась с аналитики и погружения в задачи клиента. Мы провели серию встреч, изучили пользовательские сценарии, структуру каталога и референсы книжных сервисов. Важно было не просто обновить дизайн, а выстроить удобную архитектуру интернет-магазина для большого каталога.</p>
+                <div class="dom-knigi__list-pair dom-knigi__list-pair--analysis">
+                    <p>На основе этой работы были подготовлены:</p>
+                    <ul>
+                        <li>Структура сайта</li>
+                        <li>Пользовательские сценарии</li>
+                        <li>Прототипы ключевых страниц</li>
+                        <li>Дизайн-концепция проекта</li>
+                    </ul>
+                </div>
+                <h3 class="dom-knigi__heading">ДИЗАЙН РЕШЕНИЯ</h3>
+                <div class="dom-knigi__list-pair">
+                    <p>Мы аккуратно модернизировали фирменный стиль и адаптировали его для цифровой среды, опираясь на:</p>
+                    <ul>
+                        <li>Архитектуру здания Дома Зингера</li>
+                        <li>Культурный контекст книжной торговли</li>
+                        <li>Эстетику классических книжных магазинов</li>
+                    </ul>
+                </div>
+                <div class="dom-knigi__map">
+                    <h4>+ Интерактивная карта</h4>
+                    <p>На странице книги пользователь может открыть интерактивную карту и увидеть её точное расположение — этаж, секцию и полку. Мы связали сайт с внутренними системами учёта, чтобы данные обновлялись автоматически и отображаются прямо в интерфейсе. Это позволило посетителям быстрее ориентироваться в магазине и находить нужные книги без помощи консультанта.</p>
+                    <figure class="dom-knigi__floor-plan">
+                        <figcaption>
+                            <h5 class="dom-knigi__map-heading">Дом Книги «Зингер» Невский 28</h5>
+                            <p class="dom-knigi__map-floor">Этаж</p>
+                        </figcaption>
+                        {{ picture("interactive-store-map.webp", "План этажа с отмеченной полкой в книжном магазине", 1520, 700) }}
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <figure class="dom-knigi__photo">
+        {{ picture("singer-house-interior.webp", "Интерьер Дома Зингера с видом на Казанский собор", 1440, 828) }}
+    </figure>
+
+    <section class="dom-knigi__section dom-knigi__section--process">
+        <div class="dom-knigi__inner">
+            <div class="dom-knigi__split">
+                <h2 class="dom-knigi__label">процесс и этапы проекта</h2>
+                <div class="dom-knigi__copy">
+                    <h3 class="dom-knigi__heading">I. Брифинг и погружение в проект</h3>
+                    <p>На первых встречах мы подробно разобрали структуру бизнеса, особенности каталога книг и требования к будущему интернет-магазину. Важно было понять не только технические задачи, но и роль «Дома книги» как культурного пространства. Это помогло сформировать общее видение проекта и определить ключевые направления развития сайта.</p>
+                    <h3 class="dom-knigi__heading">II. Аналитика и проектирование</h3>
+                    <p>На следующем этапе команда проанализировала существующий сайт, структуру каталога и пользовательские сценарии. На основе этого мы разработали новую архитектуру сайта: продумали структуру разделов, навигацию и подготовили прототипы ключевых страниц. Это позволило заранее проверить пользовательскую логику и заложить основу для дальнейшей разработки.</p>
+                </div>
+            </div>
+            <p class="dom-knigi__caption dom-knigi__caption--major"><span>главная</span><span>desktop</span><span>1920 px</span></p>
+            <div class="dom-knigi__board dom-knigi__board--home">
+                <figure>
+                    <figcaption class="dom-knigi__caption">Mobile <span>375 px</span></figcaption>
+                    {{ picture("mobile-homepage.webp", "Главная страница интернет-магазина на телефоне", 333, 1090) }}
+                </figure>
+                {{ picture("desktop-homepage.webp", "Главная страница интернет-магазина на компьютере", 1033, 1468) }}
+            </div>
+        </div>
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--concept">
+        <div class="dom-knigi__inner">
+            <div class="dom-knigi__right">
+                <h2 class="dom-knigi__heading">III. дизайн-концепция</h2>
+                <div class="dom-knigi__copy-pair">
+                    <p>Задача заключалась в том, чтобы сохранить атмосферу легендарного книжного пространства и одновременно создать современный интерфейс интернет-магазина.</p>
+                    <p>Согласовав концепцию с клиентом, мы проработали все интерфейсы сайта — от каталога книг до страниц оформления заказа.</p>
+                </div>
+            </div>
+            <p class="dom-knigi__caption dom-knigi__caption--major"><span>карточка книги</span><span>desktop</span><span>1920 px</span></p>
+            <div class="dom-knigi__board dom-knigi__board--concept">
+                {{ picture("mobile-catalog-screens.webp", "Мобильные экраны каталога", 228, 462, "dom-knigi__concept-mobile") }}
+                {{ picture("mobile-book-detail.webp", "Карточка книги на мобильном экране", 228, 424, "dom-knigi__concept-mobile") }}
+                {{ picture("desktop-book-detail.webp", "Десктопная карточка книги", 767, 955) }}
+            </div>
+        </div>
+    </section>
+
+    <figure class="dom-knigi__photo">
+        {{ picture("tablet-in-hand.webp", "Интернет-магазин «Дом книги» на планшете в руках читателя", 1440, 961) }}
+    </figure>
+
+    <section class="dom-knigi__section dom-knigi__section--green dom-knigi__section--integration">
+        <div class="dom-knigi__inner">
+            <div class="dom-knigi__split">
+                <div class="dom-knigi__copy dom-knigi__adaptation">
+                    <h2 class="dom-knigi__heading">IV. Верстка и адаптация</h2>
+                    <p>Интерфейс корректно работает на разных устройствах — от больших экранов до мобильных телефонов. Также сформирована библиотека интерфейсных компонентов, которая позволила ускорить разработку и обеспечить единый стиль сайта.</p>
+                </div>
+                <div class="dom-knigi__screen-pair">
+                    {{ picture("mobile-orders.webp", "Первый мобильный экран сайта", 228, 491) }}
+                    {{ picture("mobile-account.webp", "Второй мобильный экран сайта", 228, 491) }}
+                </div>
+            </div>
+            <div class="dom-knigi__split dom-knigi__backend">
+                {{ picture("mobile-integration-screen.webp", "Мобильный экран интеграции", 228, 486) }}
+                <div class="dom-knigi__copy">
+                    <h2 class="dom-knigi__heading">V. Backend-разработка и интеграции</h2>
+                    <p>Параллельно велась серверная разработка и настройка интернет-магазина на платформе 1C-Битрикс.</p>
+                    <p>Наша команда реализовала интеграцию сайта с системой 1С, настроила работу каталога товаров, подключила онлайн-оплату и службы доставки. А также нами разработаны пользовательские сервисы — личный кабинет, оформление заказов и работа с программой лояльности.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--green dom-knigi__section--account">
+        <div class="dom-knigi__inner">
+            <p class="dom-knigi__caption dom-knigi__caption--major"><span>личный кабинет</span><span>desktop</span><span>1920 px</span></p>
+            <div class="dom-knigi__board dom-knigi__board--account">
+                <div class="dom-knigi__account-screens">
+                    {{ picture("account-laptop-primary.webp", "Первый экран личного кабинета", 586, 323) }}
+                    {{ picture("account-laptop-secondary.webp", "Второй экран личного кабинета", 586, 324) }}
+                </div>
+                <div>
+                    <div class="dom-knigi__account-popups">
+                        {{ picture("customer-questionnaire.webp", "Анкета подписки на клуб случайной книги", 234, 115) }}
+                        {{ picture("order-cancellation.webp", "Окно отмены заказа", 250, 167) }}
+                    </div>
+                    {{ picture("desktop-order-detail.webp", "Детальная информация о заказе в личном кабинете", 758, 543) }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <figure class="dom-knigi__photo">
+        {{ picture("laptop-on-table.webp", "Ноутбук с каталогом книг на столе", 1440, 960) }}
+        <figcaption class="dom-knigi__caption">КАТАЛОГ · desktop I 920 PX</figcaption>
+    </figure>
+
+    <section class="dom-knigi__section dom-knigi__section--launch">
+        <div class="dom-knigi__inner">
+            <div class="dom-knigi__split">
+                <div class="dom-knigi__screen-pair">
+                    <figure>
+                        {{ picture("random-book-club.webp", "Страница клуба случайной книги", 228, 536) }}
+                        <figcaption class="dom-knigi__caption">КЛУБ СЛУЧАЙНОЙ КНИГИ</figcaption>
+                    </figure>
+                    <figure>
+                        {{ picture("gift-certificate.webp", "Страница подарочного сертификата", 228, 464) }}
+                        <figcaption class="dom-knigi__caption">ПОДАРОЧНЫЙ СЕРТИФИКАТ</figcaption>
+                    </figure>
+                </div>
+                <div class="dom-knigi__copy">
+                    <h2 class="dom-knigi__heading">VI. Тестирование и запуск</h2>
+                    <p>Перед запуском сайт прошел комплексное тестирование. Мы проверили корректность работы каталога, поиска, оформления заказов и интеграций с внешними сервисами. После устранения найденных ошибок сайт был запущен и стал доступен пользователям.</p>
+                    {{ picture("book-stack.svg", "", 424, 209, "dom-knigi__book-stack") }}
+                </div>
+            </div>
+            <div class="dom-knigi__copy dom-knigi__development">
+                <h2 class="dom-knigi__heading">VII. Развитие проекта</h2>
+                <p>После запуска работа команда занималась развитием функционала сайта: улучшением поиска по каталогу, внедрением программы лояльности и оптимизацией работы каталога товаров.</p>
+                <p>Проект продолжает развиваться и сегодня, постепенно расширяя возможности интернет-магазина и улучшая пользовательский опыт.</p>
+            </div>
+            <p class="dom-knigi__caption dom-knigi__caption--major"><span>карточка книги</span><span>desktop</span><span>1920 px</span></p>
+            <div class="dom-knigi__board dom-knigi__board--development">
+                <div>
+                    <div class="dom-knigi__screen-pair">
+                        {{ picture("mobile-article.webp", "Мобильная страница статьи", 224, 507) }}
+                        {{ picture("mobile-not-found.webp", "Мобильная страница ошибки 404", 224, 410) }}
+                    </div>
+                    {{ picture("desktop-store-map.webp", "Карта и список магазинов", 586, 466) }}
+                </div>
+                {{ picture("desktop-events.webp", "Десктопная страница событий", 769, 996) }}
+            </div>
+        </div>
+    </section>
+
+    <figure class="dom-knigi__photo dom-knigi__photo--full">
+        {{ picture("phone-on-table.webp", "Мобильная витрина «Дома книги» на столе", 2880, 1920) }}
+        <figcaption class="dom-knigi__caption">КАРТОЧКА КНИГИ · MOBILE I 360 PX<br />СТРАНИЦА СОБЫТИЯ · MOBILE I 360 PX</figcaption>
+    </figure>
+
+    <section class="dom-knigi__section dom-knigi__section--green dom-knigi__section--technical">
+        <div class="dom-knigi__inner dom-knigi__split">
+            <div>
+                <h2 class="dom-knigi__label">технические особенности</h2>
+                {{ picture("technical-emblem.svg", "", 601, 853, "dom-knigi__technical-emblem") }}
+            </div>
+            <div class="dom-knigi__technical-content">
+                <h3 class="dom-knigi__heading">Технические особенности проекта</h3>
+                <p>Интернет-магазин «Дома книги» — это сложная цифровая система, объединяющая большой каталог товаров, интеграции с внутренними системами и пользовательские сервисы.</p>
+                <ol class="dom-knigi__technical-list">
+                    <li>
+                        <div>
+                            <h4>основные решения</h4>
+                            <ul>
+                                <li>Интеграция с 1С для синхронизации каталога, цен, остатков и заказов</li>
+                                <li>Оптимизация производительности для работы с десятками тысяч товаров</li>
+                                <li>Продуманная система поиска и фильтрации</li>
+                            </ul>
+                        </div>
+                        <span aria-hidden="true">I.</span>
+                    </li>
+                    <li>
+                        <div>
+                            <h4>Пользовательские сервисы</h4>
+                            <ul>
+                                <li>Личный кабинет</li>
+                                <li>Онлайн-оплата</li>
+                                <li>Интеграция служб доставки</li>
+                            </ul>
+                        </div>
+                        <span aria-hidden="true">II.</span>
+                    </li>
+                    <li>
+                        <div>
+                            <h4>Дополнительный функционал</h4>
+                            <ul>
+                                <li>Интерактивная карта магазина для навигации по полкам</li>
+                                <li>Программа лояльности с накоплением бонусов</li>
+                                <li>Подписка на «Клуб случайной/неслучайной книги»</li>
+                            </ul>
+                        </div>
+                        <span aria-hidden="true">III.</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--results">
+        <div class="dom-knigi__inner">
+            <h2 class="dom-knigi__label">результаты проекта</h2>
+            <div class="dom-knigi__results-copy">
+                <p>«Дом книги » не тот проект, где “сделали дизайн и отдали”. За время работы трижды менялась команда со стороны клиента, пересобирались процессы, появлялись новые требования уже после старта. Проект рос и усложнялся — вместе с задачами бизнеса.</p>
+                <p>В этих условиях мы не просто довели работу до релиза, а выстроили устойчивую систему, которая объединяет онлайн-каталог, офлайн-магазин и внутренние сервисы.</p>
+            </div>
+            <p class="dom-knigi__heading dom-knigi__results-title">В результате работы нам удалось не только перенести «Дом книги» в онлайн, но и сохранить его характер и масштаб — превратив сайт в продолжение легендарного пространства, а не просто витрину.</p>
+            <dl class="dom-knigi__stats">
+                <div><dt>25 000+</dt><dd>товаров в едином каталоге</dd></div>
+                <div><dt>2 года</dt><dd>работы над единой цифровой экосистемой</dd></div>
+                <div><dt>3+</dt><dd>команды клиента — выстроили процесс с каждой</dd></div>
+            </dl>
+        </div>
+        <div class="dom-knigi__result-art">
+            {{ picture("results-illustration.webp", "", 1440, 744, "dom-knigi__results-illustration") }}
+            {{ picture("laptop-on-cabinet.webp", "Ноутбук с карточкой книги на деревянной тумбе", 1440, 976) }}
+        </div>
+    </section>
+
+    <section class="dom-knigi__section dom-knigi__section--green dom-knigi__section--team">
+        <div class="dom-knigi__inner">
+            <h2 class="dom-knigi__label">команда и отзыв</h2>
+            <div class="dom-knigi__split dom-knigi__team-copy">
+                <h3 class="dom-knigi__heading">Над проектом работала небольшая, но сильная команда специалистов</h3>
+                <div class="dom-knigi__review">
+                    <div class="dom-knigi__review-header">
+                        <h3 class="dom-knigi__label">отзыв клиента</h3>
+                        {{ picture("review-favourites.svg", "", 48, 48) }}
+                    </div>
+                    <blockquote>
+                        <p>Проект был непростым: менялись задачи, команда, добавлялись новые требования. Несмотря на это, команда выстроила процесс и довела работу до результата.</p>
+                        <p>В итоге мы получили не просто обновлённый сайт, а полноценный рабочий инструмент, который развивает онлайн-направление и сохраняет узнаваемость «Дома книги».</p>
+                    </blockquote>
+                </div>
+            </div>
+            <ul class="dom-knigi__team-list">
+                <li>
+                    {{ picture("nikolay-lisov.webp", "", 114, 114) }}
+                    <div>Николай Лисов<small>Арт-директор</small></div>
+                </li>
+                <li>
+                    {{ picture("artem-kalinin.webp", "", 114, 114) }}
+                    <div>Артем Калинин<small>UI/UX Дизайнер</small></div>
+                </li>
+                <li>
+                    {{ picture("anastasia-minkina.webp", "", 114, 114) }}
+                    <div>Анастасия Минкина<small>Проектный менеджер</small></div>
+                </li>
+                <li>
+                    {{ picture("developer-team-icon.svg", "", 55, 55) }}
+                    <div>Андрей Гнитецкий<small>Frontend-разработчик</small></div>
+                </li>
+                <li>
+                    {{ picture("developer-team-icon.svg", "", 55, 55) }}
+                    <div>Алексей Верин<small>Backend-разработчик</small></div>
+                </li>
+            </ul>
+            {{ picture("closing-wordmark.svg", "Дом книги", 1380, 166, "dom-knigi__closing-wordmark") }}
+        </div>
+    </section>
+</article>
+{% endblock %}
