@@ -170,6 +170,18 @@
         line-height: 26px;
     }
 
+    &__detail-text {
+        color: #0a0a0a;
+        font-family: var(--font5, #{$font-family-primary}), $font-family-fallback;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 138%;
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
     &__goal {
         margin-top: clamp(36px, 8.5vw, 102px);
     }
@@ -273,8 +285,8 @@
     }
 
     &__tours {
-        max-width: min(100% - 2 * var(--nebo-gutter), 1100px);
-        gap: clamp(26px, 4.4vw, 53px) 24px;
+        width: min(100% - 2 * var(--nebo-gutter), clamp(1100px, 82vw, 1240px));
+        gap: clamp(26px, 4.4vw, 53px) clamp(24px, 2.5vw, 40px);
         margin: clamp(42px, 6.25vw, 75px) auto 0;
     }
 
@@ -286,9 +298,12 @@
         line-height: 18px;
 
         h3 {
-            display: inline-block;
+            display: inline-grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            column-gap: 7px;
             margin-bottom: 20px;
-            padding: 10px;
+            padding: 10px 12px 10px 16px;
             border-radius: 10px;
             background: #ff0066;
             color: #fff;
@@ -296,6 +311,15 @@
             font-weight: 400;
             letter-spacing: -0.01em;
             text-transform: uppercase;
+
+            &::before {
+                width: 5px;
+                height: 5px;
+                margin-top: 6.5px;
+                border-radius: 50%;
+                background: currentcolor;
+                content: '';
+            }
         }
     }
 
@@ -358,8 +382,19 @@
         font-size: 16px;
 
         p {
-            max-width: 427px;
+            width: min(100%, clamp(427px, 36vw, 480px));
             margin-top: clamp(16px, 4.6vw, 55px);
+        }
+    }
+
+    &__metrics &__metric-yandex {
+        width: 100%;
+        line-height: 1.2;
+
+        @media (max-width: $tablet_res) {
+            br {
+                display: none;
+            }
         }
     }
 
@@ -412,6 +447,10 @@
         grid-template-columns: minmax(0, 2fr) minmax(265px, 1fr);
         margin-top: clamp(56px, 7.67vw, 92px);
         margin-bottom: clamp(64px, 14vw, 168px);
+
+        .nebo-pitera__lead {
+            width: min(100%, clamp(510px, 36vw, 600px));
+        }
     }
 
     &__traffic {
@@ -456,6 +495,15 @@
             max-width: 640px;
             font-size: 22px;
             line-height: 24px;
+
+            @media (max-width: $tablet_res) {
+                font-size: clamp(18px, 2.5vw, 20px);
+                line-height: 1.15;
+
+                br {
+                    display: none;
+                }
+            }
         }
 
         p + p {
