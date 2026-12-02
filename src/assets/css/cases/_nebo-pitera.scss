@@ -1,0 +1,676 @@
+@use '../variables' as *;
+
+.nebo-pitera {
+    --nebo-gutter: clamp(20px, 4.17vw, 50px);
+    --nebo-section-gap: clamp(64px, 10vw, 120px);
+    --nebo-muted: #0000004d;
+    --nebo-lead: #0a0a0a4d;
+
+    overflow: clip;
+    background: #fff;
+    color: #0a0a0a;
+    font: 400 14px / 1.3 $font-family-primary, $font-family-fallback;
+
+    :where(h1, h2, h3, p, ul, ol, figure) {
+        margin: 0;
+    }
+
+    :where(ul, ol) {
+        padding: 0;
+        list-style: none;
+    }
+
+    :where(img) {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    &__hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 75px 16px 0;
+        color: #fff;
+        text-align: center;
+    }
+
+    &__hero-bg {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: calc(100% - 85px);
+        object-fit: cover;
+        background: #42768a;
+    }
+
+    &__hero-title {
+        width: min(426px, 86%);
+    }
+
+    &__subtitle {
+        margin-top: 7px;
+        font-family: Hauora, $font-family-primary, $font-family-fallback;
+        font-size: 14px;
+        font-weight: 600;
+        text-shadow: 0 1px 5px rgb(0 0 0 / 65%);
+        text-transform: uppercase;
+    }
+
+    &__details {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 34px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            background: #fff;
+            color: #0a0a0a;
+            font-size: 12px;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: inherit;
+        }
+    }
+
+    &__hero-phones {
+        display: grid;
+        width: min(394px, 84vw);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(14px, 2.3vw, 27px);
+        margin-top: clamp(32px, 5vw, 58px);
+
+        img:first-child {
+            margin-top: 52.7%;
+        }
+    }
+
+    &__section {
+        max-width: min(100% - 2 * var(--nebo-gutter), 1100px);
+        margin: var(--nebo-section-gap) auto;
+    }
+
+    &__section--about {
+        margin-top: clamp(64px, 7.2vw, 86px);
+        margin-bottom: clamp(64px, 9.16vw, 110px);
+
+        .nebo-pitera__copy > p:not(.nebo-pitera__lead) {
+            max-width: 425px;
+        }
+
+        p.nebo-pitera__copy {
+            max-width: 370px;
+        }
+    }
+
+    &__columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 24px;
+    }
+
+    &__columns--wide {
+        grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+        align-items: end;
+    }
+
+    &__label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--nebo-muted);
+        font-size: 13px;
+        font-weight: 400;
+        text-transform: uppercase;
+
+        img {
+            flex: none;
+        }
+    }
+
+    &__label + &__columns,
+    &__label + p {
+        margin-top: clamp(20px, 3.08vw, 37px);
+    }
+
+    &__copy {
+        max-width: 485px;
+        font-size: 13px;
+        line-height: 18px;
+
+        > p + p {
+            margin-top: 22px;
+        }
+
+        mark {
+            padding: 0 2px;
+            border-radius: 3px;
+            background: #fef44d;
+            color: inherit;
+            box-decoration-break: clone;
+        }
+    }
+
+    &__lead {
+        color: var(--nebo-lead);
+        font-size: 22px;
+        line-height: 26px;
+    }
+
+    &__detail-text {
+        color: #0a0a0a;
+        font-family: var(--font5, #{$font-family-primary}), $font-family-fallback;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 138%;
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    &__goal {
+        margin-top: clamp(36px, 8.5vw, 102px);
+    }
+
+    &__rounded {
+        border-radius: 20px;
+    }
+
+    &__board {
+        > :where(img) {
+            width: 100%;
+        }
+    }
+
+    &__development {
+        align-items: start;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 465px);
+        gap: clamp(22px, 6vw, 70px);
+    }
+
+    &__tablet-image {
+        justify-self: center;
+    }
+
+    &__features {
+        display: grid;
+        grid-template-columns: minmax(0, 197px) minmax(0, 376px);
+        align-items: center;
+        gap: clamp(20px, 7.8vw, 94px);
+        margin-top: clamp(32px, 7.5vw, 90px);
+    }
+
+    &__booking-image {
+        width: 284px;
+        max-width: none;
+        margin: -24px -43px -75px;
+    }
+
+    &__feature-list {
+        display: grid;
+        justify-items: start;
+        gap: 19px;
+        margin-bottom: 30px;
+
+        li {
+            display: list-item;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f5f5f6;
+
+            &::before {
+                margin-right: 5px;
+                content: '•';
+            }
+        }
+    }
+
+    &__section--tours {
+        max-width: none;
+        margin-top: clamp(64px, 11.6vw, 139px);
+    }
+
+    &__tours-intro {
+        align-items: center;
+        grid-template-columns: minmax(0, 485px) minmax(0, 1fr);
+        gap: 0;
+        padding-inline-start: max(var(--nebo-gutter), (100% - 1100px) / 2);
+
+        .nebo-pitera__copy {
+            margin-top: clamp(40px, 15vw, 180px);
+        }
+
+        .nebo-pitera__copy > p:last-child {
+            max-width: 433px;
+        }
+    }
+
+    &__tours-image {
+        position: relative;
+        isolation: isolate;
+        width: min(58.4vw, 701px);
+
+        &::before {
+            position: absolute;
+            z-index: -1;
+            inset: -23% 0 -19%;
+            background: radial-gradient(ellipse, #4b8ebf 0%, #cee7fa 46%, transparent 72%);
+            content: '';
+        }
+
+        > :first-child {
+            width: 100%;
+        }
+    }
+
+    &__tours-screen {
+        position: absolute;
+        top: 13%;
+        left: 12.67%;
+        width: 74.44%;
+    }
+
+    &__tours {
+        width: min(100% - 2 * var(--nebo-gutter), clamp(1100px, 82vw, 1240px));
+        gap: clamp(26px, 4.4vw, 53px) clamp(24px, 2.5vw, 40px);
+        margin: clamp(42px, 6.25vw, 75px) auto 0;
+    }
+
+    &__tour {
+        display: grid;
+        grid-template-columns: minmax(70px, 32%) minmax(0, 1fr);
+        gap: clamp(12px, 2.25vw, 27px);
+        font-size: 13px;
+        line-height: 18px;
+
+        h3 {
+            display: inline-grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            column-gap: 7px;
+            margin-bottom: 20px;
+            padding: 10px 12px 10px 16px;
+            border-radius: 10px;
+            background: #ff0066;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+
+            &::before {
+                width: 5px;
+                height: 5px;
+                margin-top: 6.5px;
+                border-radius: 50%;
+                background: currentcolor;
+                content: '';
+            }
+        }
+    }
+
+    &__tour-image {
+        align-self: start;
+        width: 100%;
+        aspect-ratio: 174 / 156;
+        border-radius: 14px;
+        object-fit: cover;
+    }
+
+    &__copy--seo,
+    &__seo-steps {
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    &__round-photos {
+        display: flex;
+        align-items: center;
+        margin-top: clamp(32px, 18.4vw, 221px);
+
+        img {
+            width: min(109px, 25vw);
+            border-radius: 50%;
+        }
+
+        img + img {
+            margin-left: -16px;
+        }
+    }
+
+    &__seo-steps {
+        display: grid;
+        max-width: 483px;
+        gap: clamp(22px, 3.25vw, 39px);
+        padding-top: clamp(0px, 4.33vw, 52px);
+
+        h3 {
+            margin-bottom: 20px;
+            color: var(--nebo-muted);
+            font-size: inherit;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+    }
+
+    &__section--results {
+        margin-top: clamp(64px, 12.6vw, 151px);
+        margin-bottom: clamp(64px, 15.25vw, 183px);
+
+        > p {
+            margin-top: 10px;
+        }
+    }
+
+    &__metrics {
+        gap: 28px;
+        margin-top: clamp(24px, 4.6vw, 55px);
+        font-size: 16px;
+
+        p {
+            width: min(100%, clamp(427px, 36vw, 480px));
+            margin-top: clamp(16px, 4.6vw, 55px);
+        }
+    }
+
+    &__metrics &__metric-yandex {
+        width: 100%;
+        line-height: 1.2;
+
+        @media (max-width: $tablet_res) {
+            br {
+                display: none;
+            }
+        }
+    }
+
+    &__reports {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        justify-items: center;
+        gap: clamp(22px, 7.25vw, 87px) clamp(20px, 5.75vw, 69px);
+        padding: clamp(34px, 7.58vw, 91px) max(clamp(16px, 2.92vw, 35px), (100% - 1130px) / 2);
+        background: #786581;
+
+        &::before,
+        &::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            mix-blend-mode: color-dodge;
+            content: '';
+        }
+
+        &::before {
+            background: url('../img/cases/nebo-pitera/search-report-texture.webp') repeat;
+            filter: grayscale(1);
+            mix-blend-mode: screen;
+            opacity: 0.12;
+        }
+
+        &::after {
+            background: #ffffff24;
+        }
+    }
+
+    &__report-bg {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__report-summary {
+        width: min(100%, 547px);
+        grid-column: 1 / -1;
+    }
+
+    &__conclusion {
+        grid-template-columns: minmax(0, 2fr) minmax(265px, 1fr);
+        margin-top: clamp(56px, 7.67vw, 92px);
+        margin-bottom: clamp(64px, 14vw, 168px);
+
+        .nebo-pitera__lead {
+            width: min(100%, clamp(510px, 36vw, 600px));
+        }
+    }
+
+    &__traffic {
+        max-width: 266px;
+        margin-bottom: clamp(34px, 7.4vw, 89px);
+    }
+
+    &__team {
+        display: grid;
+        gap: 22px;
+        margin-top: clamp(20px, 2.75vw, 33px);
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2.75vw, 33px);
+        }
+
+        img {
+            flex: none;
+            border-radius: 50%;
+        }
+
+        b {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        p {
+            margin-top: 6px;
+        }
+    }
+
+    &__cta {
+        padding-block: clamp(42px, 5.33vw, 64px) clamp(48px, 5.83vw, 70px);
+        padding-inline: max(clamp(20px, 3.42vw, 41px), (100% - 1118px) / 2);
+        background: linear-gradient(304.79deg, #6a89facc -35%, #5f5df0cc 160%), #fff;
+        color: #fff;
+        font-optical-sizing: none;
+
+        p:first-child {
+            max-width: 640px;
+            font-size: 22px;
+            line-height: 24px;
+
+            @media (max-width: $tablet_res) {
+                font-size: clamp(18px, 2.5vw, 20px);
+                line-height: 1.15;
+
+                br {
+                    display: none;
+                }
+            }
+        }
+
+        p + p {
+            max-width: 574px;
+            margin-top: 30px;
+            line-height: 18px;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:hover,
+        a:focus-visible {
+            text-decoration: underline;
+        }
+
+        @media (max-width: $tablet_sm_res) {
+            br {
+                display: none;
+            }
+        }
+    }
+
+    a:focus-visible {
+        outline: 2px solid currentcolor;
+        outline-offset: 3px;
+    }
+
+    @media (min-width: $tablet_res + 1px) {
+        &__tours-image {
+            width: min(68.42vw, 821px);
+        }
+    }
+
+    @media (max-width: $tablet_res) {
+        --nebo-muted: #595959;
+        --nebo-lead: var(--nebo-muted);
+    }
+
+    @media (min-width: 681px) and (max-width: $tablet_res) {
+        --nebo-section-gap: clamp(58px, 8vw, 84px);
+
+        &__columns--wide,
+        &__development {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+            gap: clamp(24px, 4vw, 42px);
+        }
+
+        &__development {
+            align-items: center;
+        }
+
+        &__features {
+            grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+            gap: clamp(24px, 5vw, 48px);
+
+            .nebo-pitera__copy {
+                max-width: 420px;
+            }
+        }
+
+        &__booking-image {
+            width: clamp(210px, 27vw, 284px);
+            justify-self: center;
+            margin-inline: 0;
+        }
+
+        &__tours-intro {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(22px, 4vw, 42px);
+            padding-inline: var(--nebo-gutter);
+
+            .nebo-pitera__copy {
+                margin-top: 0;
+            }
+        }
+
+        &__tours-image {
+            width: 100%;
+        }
+
+        &__tour {
+            grid-template-columns: minmax(70px, 26%) minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        &__tour h3 {
+            margin-bottom: 12px;
+        }
+
+        &__round-photos {
+            margin-top: 48px;
+        }
+
+        &__round-photos img {
+            width: min(109px, 12vw);
+        }
+
+        &__copy,
+        &__tour {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+    }
+
+    @media (max-width: 860px) {
+        &__reports {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__reports > img:not(&__report-bg) {
+            max-width: 547px;
+        }
+    }
+
+    @media (max-width: 680px) {
+        &__columns,
+        &__conclusion {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 28px;
+        }
+
+        &__tours-image {
+            width: 100%;
+            max-width: 570px;
+            justify-self: center;
+        }
+
+        &__tours-intro {
+            padding-inline: var(--nebo-gutter);
+
+            .nebo-pitera__copy {
+                margin-top: 0;
+            }
+        }
+
+        &__round-photos {
+            margin-top: 26px;
+        }
+
+        &__seo-steps {
+            padding-top: 0;
+        }
+    }
+
+    @media (max-width: $mobile_big_res) {
+        &__hero {
+            padding-top: 90px;
+        }
+
+        &__hero-bg {
+            height: calc(100% - 48px);
+        }
+
+        &__features {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__booking-image {
+            width: min(62vw, 284px);
+            justify-self: center;
+            margin: -18px 0 -45px;
+        }
+    }
+}

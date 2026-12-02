@@ -1,0 +1,173 @@
+{% set title = "IMPro — SEO-продвижение сайта «Небо Питера»" %}
+{% set meta_description = "Кейс IMPro: разработка, интеграции и SEO-продвижение сайта экскурсий «Небо Питера»." %}
+{% set bodyClass = "nebo-pitera-page" %}
+{% extends "_html/_base/_layouts/_case.html" %}
+
+{% macro case_image(file, alt, width, height, image_class="") %}
+    <img{% if image_class %} class="{{ image_class }}"{% endif %} src="assets/img/cases/nebo-pitera/{{ file }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async" />
+{% endmacro %}
+
+{% block content %}
+<article class="nebo-pitera">
+    <header class="nebo-pitera__hero">
+        {{ case_image("rooftop-hero.webp", "", 1800, 1043, "nebo-pitera__hero-bg") }}
+        <h1 class="nebo-pitera__hero-title">{{ case_image("nebo-pitera-logo.svg", "Небо Питера", 426, 91) }}</h1>
+        <p class="nebo-pitera__subtitle">SEO-оптимизация сайта</p>
+        <ul class="nebo-pitera__details" aria-label="Сведения о проекте">
+            <li>Продвижение</li>
+            <li><a href="https://nebo-pitera.ru/">{{ case_image("link.svg", "", 9, 9) }} nebo-pitera.ru</a></li>
+            <li>{{ case_image("calendar.svg", "", 11, 11) }} <time datetime="2024-11">Ноябрь 2024</time></li>
+            <li>{{ case_image("stopwatch.svg", "", 10, 12) }} 2 недели</li>
+        </ul>
+        <div class="nebo-pitera__hero-phones">
+            {{ case_image("mobile-home.webp", "Главная страница сайта «Небо Питера» на телефоне", 183, 372) }}
+            {{ case_image("mobile-tour.webp", "Страница экскурсии на телефоне", 183, 372) }}
+        </div>
+    </header>
+
+    <section class="nebo-pitera__section nebo-pitera__section--about" aria-labelledby="nebo-about">
+        <h2 class="nebo-pitera__label" id="nebo-about">{{ case_image("about.svg", "", 13, 13) }} О проекте</h2>
+        <div class="nebo-pitera__columns nebo-pitera__columns--wide">
+            <div class="nebo-pitera__copy">
+                <p class="nebo-pitera__lead">"Небо Питера" — проект, занимающаяся организацией экскурсий по крышам и прочих туристических мероприятий.</p>
+                <p>Есть несколько основных направлений, включая собственный выход на крышу в историческом центре. На сайте представлены как возможность экскурсии, так и организации свадьбы или свидания.</p>
+            </div>
+            <p class="nebo-pitera__copy"><mark>За три года</mark> существования проекта, с помощью ключевых запросов и грамотной семантики сайта получилось <mark>выйти в топ-2 запроса</mark> в Санкт-Петербурге по данным тематикам.</p>
+        </div>
+        <div class="nebo-pitera__columns nebo-pitera__columns--wide nebo-pitera__goal">
+            {{ case_image("saint-petersburg-rooftop.webp", "Крыши Санкт-Петербурга на закате", 453, 296, "nebo-pitera__rounded") }}
+            <div class="nebo-pitera__copy">
+                <h3 class="nebo-pitera__label">{{ case_image("goal.svg", "", 12, 13) }} Цель проекта</h3>
+                <p>За три года существования проекта перед нами стояла задача повысить видимость сайта в поисковых системах, увеличить поток целевых посетителей и количество заявок на экскурсии и мероприятия.</p>
+            </div>
+        </div>
+    </section>
+
+    <figure class="nebo-pitera__board">
+        {{ case_image("desktop-home.webp", "Главная страница «Небо Питера» на экране ноутбука", 1198, 740) }}
+    </figure>
+
+    <section class="nebo-pitera__section" aria-labelledby="nebo-development">
+        <div class="nebo-pitera__columns nebo-pitera__columns--wide nebo-pitera__development">
+            <div class="nebo-pitera__copy">
+                <h2 class="nebo-pitera__label" id="nebo-development">{{ case_image("development.svg", "", 15, 14) }} Разработка сайта и интеграции</h2>
+                <p class="nebo-pitera__lead">Мы разработали современный и функциональный сайт, который стал ключевым инструментом для привлечения клиентов и автоматизации бизнес-процессов.</p>
+                <p class="nebo-pitera__detail-text">Наша команда создала <strong>уникальный дизайн</strong>, отражающий атмосферу города и уникальность предлагаемых экскурсий. Мы <strong>интегрировали систему учёта AmoCRM</strong>, что позволило автоматизировать обработку заявок, управление клиентской базой и повысить эффективность работы с потенциальными гостями.</p>
+            </div>
+            {{ case_image("tablet-catalog.webp", "Каталог экскурсий на планшете", 465, 357, "nebo-pitera__tablet-image") }}
+        </div>
+        <div class="nebo-pitera__features">
+            {{ case_image("mobile-booking.webp", "Бронирование экскурсии на телефоне", 284, 504, "nebo-pitera__booking-image") }}
+            <div class="nebo-pitera__copy">
+                <ul class="nebo-pitera__feature-list">
+                    <li>Удобное бронирование экскурсий</li>
+                    <li>Интеграция с другими системами для seamless-опыта пользователей</li>
+                    <li>Наглядное отображение акций и скидок</li>
+                    <li>Раздел отзывов</li>
+                    <li>Блог</li>
+                </ul>
+                <p class="nebo-pitera__detail-text">В результате клиенты компании получили <strong>удобный инструмент для выбора и бронирования экскурсий</strong>, а сама компания — <strong>мощный инструмент для роста и масштабирования бизнеса</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="nebo-pitera__section nebo-pitera__section--tours" aria-labelledby="nebo-tours">
+        <div class="nebo-pitera__columns nebo-pitera__tours-intro">
+            <div class="nebo-pitera__copy">
+                <h2 class="nebo-pitera__label" id="nebo-tours">{{ case_image("development.svg", "", 15, 14) }} О проекте</h2>
+                <p class="nebo-pitera__lead">Прогулки по крышам Санкт-Петербурга — это не просто экскурсии, а возможность увидеть город с нового ракурса.</p>
+                <p>С высоты открываются потрясающие виды на главные достопримечательности — Спас на Крови, Исаакиевский собор, Лахта Центр, доходные дома и дворы-колодцы. Каждая экскурсия длится около 60 минут, за которые вы успеете насладиться панорамными видами, сделать уникальные фотографии и узнать интересные факты о городе от профессионального гида.</p>
+            </div>
+            <figure class="nebo-pitera__tours-image" data-mr8-reveal>
+                {{ case_image("desktop-catalog.webp", "", 1280, 814) }}
+                {{ case_image("desktop-catalog-screen.webp", "Раздел «Полезные статьи» сайта «Небо Питера» на ноутбуке", 1222, 762, "nebo-pitera__tours-screen") }}
+            </figure>
+        </div>
+        <ul class="nebo-pitera__columns nebo-pitera__tours">
+            {% for tour in [
+                ["Прогулки по крышам с гидом", "Идеально подходит для первого знакомства с городом с высоты. Вы увидите знаковые достопримечательности центра города, услышите увлекательные истории и сделаете потрясающие фотографии.", "tour-rooftops.webp", "Две участницы экскурсии на крыше Петербурга"],
+                ["Развод мостов с крыши", "Экскурсия позволяет увидеть развод мостов с крыши, где открывается панорамный вид на Неву и главные мосты города. Это уникальная возможность, доступная только в летний сезон, получившая множество восторженных отзывов.", "saint-petersburg-rooftop.webp", "Экскурсионная группа на крыше на закате"],
+                ["Экскурсии по дворам и парадным", "Эти прогулки позволяют увидеть скрытую сторону Петербурга. Вы посетите знаменитые дворы-колодцы, парадные доходных домов и узнаете тайны старинных зданий.", "tour-courtyards.webp", "Петербургский двор-колодец, вид снизу"],
+                ["Романтические свидания на крыше", "Санкт-Петербург — город любви, и крыша становится идеальным местом для романтического свидания. Ужины, фотосессии и другие мероприятия, которые помогут создать незабываемую атмосферу и удивить вторую половинку.", "tour-rooftop-date.webp", "Пара за столиком на крыше Петербурга"],
+                ["Экскурсия по барам", "Прогулка по культовым барам Санкт-Петербурга для тех, кто хочет погрузиться в ночную жизнь города. Вы посетите заведения с уникальной историей, попробуете авторские коктейли и узнаете интересные факты о жизни богемы.", "tour-bars.webp", "Участники экскурсии у неоновой вывески бара El Copitas"],
+                ["Экскурсия по коммуналкам", "Это необычный микс, который включает прогулку по крышам и посещение аутентичной коммунальной квартиры. Вы узнаете, как жили люди в доходных домах и почувствуете атмосферу Петербурга на стыке эпох.", "tour-communal-apartment.webp", "Комната со старинной мебелью и лепниной"]
+            ] %}
+                <li class="nebo-pitera__tour">
+                    {{ case_image(tour[2], tour[3], 174, 156, "nebo-pitera__tour-image") }}
+                    <div><h3>{{ tour[0] }}</h3><p>{{ tour[1] }}</p></div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="nebo-pitera__section nebo-pitera__columns" aria-labelledby="nebo-seo">
+        <div class="nebo-pitera__copy nebo-pitera__copy--seo">
+            <h2 class="nebo-pitera__label" id="nebo-seo">{{ case_image("seo.svg", "", 15, 14) }} SEO-оптимизация</h2>
+            <p>SEO-оптимизация включает многое, от анализа конкурентов до осуществления мониторинга позиций. Опишем ключевые этапы работы:</p>
+            <div class="nebo-pitera__round-photos" aria-hidden="true">
+                {{ case_image("rooftop-view.webp", "", 109, 109) }}
+                {{ case_image("rooftop-terrace.webp", "", 111, 111) }}
+                {{ case_image("rooftop-portrait.webp", "", 109, 109) }}
+            </div>
+        </div>
+        <ol class="nebo-pitera__seo-steps">
+            <li><h3>Анализ конкурентов и составление семантического ядра</h3><p>Мы изучили ключевые запросы конкурентов, поисковые подсказки и интересы целевой аудитории. Это помогло собрать LSI-слова, которые были учтены при написании текстов для сайта. Также мы группировали запросы для повышения релевантности.</p></li>
+            <li><h3>Оптимизация контента</h3><p>Для улучшения SEO-ранжирования мы написали и обновили 10 текстов для целевых страниц. Контент соответствовал техническому заданию и включал важные ключевые слова. Это создало релевантные страницы для поисковых систем.</p></li>
+            <li><h3>Внешнее SEO</h3><p>Мы занимались закупкой ссылок с авторитетных ресурсов и оптимизировали анкор-листы, чтобы усилить результаты поднятия по ключевым запросам.</p></li>
+        </ol>
+    </section>
+
+    <section class="nebo-pitera__section nebo-pitera__section--results" aria-labelledby="nebo-results">
+        <h2 class="nebo-pitera__label" id="nebo-results">{{ case_image("growth.svg", "", 14, 14) }} Динамика и достижения</h2>
+        <p>Повышение позиций</p>
+        <div class="nebo-pitera__columns nebo-pitera__metrics">
+            <div>
+                {{ case_image("yandex.webp", "Яндекс", 50, 50) }}
+                <p class="nebo-pitera__metric-yandex">За период июнь — октябрь 2024 года<br /> количество запросов в TOP-10 выросло с 139 до 148</p>
+            </div>
+            <div>
+                {{ case_image("google.svg", "Google", 50, 50) }}
+                <p>В TOP-10 выросло с 13 до 25</p>
+            </div>
+        </div>
+    </section>
+
+    <figure class="nebo-pitera__board nebo-pitera__reports" aria-label="Отчёты по позициям сайта">
+        {{ case_image("search-report-background.webp", "", 1200, 977, "nebo-pitera__report-bg") }}
+        {{ case_image("search-report-overview.webp", "Сводка по позициям сайта в поиске за несколько месяцев", 547, 317, "nebo-pitera__report-summary") }}
+        {{ case_image("yandex-query-report.webp", "Позиции сайта в Яндексе по поисковым запросам", 531, 391) }}
+        {{ case_image("google-query-report.webp", "Позиции сайта в Google по поисковым запросам", 529, 391) }}
+    </figure>
+
+    <section class="nebo-pitera__section nebo-pitera__columns nebo-pitera__conclusion" aria-labelledby="nebo-conclusion">
+        <div>
+            <h2 class="nebo-pitera__label" id="nebo-conclusion">{{ case_image("traffic.svg", "", 16, 14) }} Стабильность трафика</h2>
+            <p class="nebo-pitera__traffic">Поисковый трафик продолжал расти и оставаться устойчивым.</p>
+            <h3 class="nebo-pitera__label">{{ case_image("results.svg", "", 14, 14) }} Итоги реализайии SEO-работ</h3>
+            <p class="nebo-pitera__lead">SEO-работы позволили закрепить проект в видимой зоне поисковых систем, и повысить узнаваемость бренда, а также количество клиентов.</p>
+        </div>
+        <div>
+            <h3 class="nebo-pitera__label">{{ case_image("growth.svg", "", 16, 16) }} Над проектом работали</h3>
+            <ul class="nebo-pitera__team">
+                <li>{{ case_image("anastasia-minkina.webp", "", 67, 67) }} <div><b>Анастасия Минкина</b><p>Проектный менеджер</p></div></li>
+                <li>{{ case_image("elena-gritsay.webp", "", 67, 67) }} <div><b>Елена Грицай</b><p>Контент-менеджер</p></div></li>
+                <li>{{ case_image("seo-specialist.svg", "", 67, 67) }} <div><b>Алексей Верин</b><p>SEO-специалист</p></div></li>
+            </ul>
+        </div>
+    </section>
+
+    <aside class="nebo-pitera__cta" aria-label="SEO-продвижение с IMPro">
+        <p>
+            Если вы хотите <strong>увеличить видимость своего сайта<br />
+            в поисковых системах, привлекать больше целевых<br />
+            клиентов</strong> и ищете команду с опытом в SEO-продвижении,<br />
+            этот кейс — отличный пример того, как мы можем<br />
+            помочь вашему бизнесу.
+        </p>
+        <p>
+            <a href="contacts.html">Свяжитесь с нами</a>, чтобы обсудить ваш проект и получить индивидуальную<br />
+            стратегию продвижения. Мы поможем вашему бизнесу достичь новых высот.
+        </p>
+    </aside>
+</article>
+{% endblock %}
